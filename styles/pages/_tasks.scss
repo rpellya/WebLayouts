@@ -158,3 +158,22 @@
   font-size: 0.92rem;
   color: $color-ink;
 }
+
+.pic-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1rem 0 1.35rem;
+  padding: 1.75rem 1rem;
+  background-color: $color-paper-soft;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+
+  &__caption {
+    margin: 0;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: $color-ink-muted;
+  }
+}
