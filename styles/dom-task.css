@@ -1,0 +1,197 @@
+/* Задание 4. DOM */
+
+/* Два класса с разными цветами фона для чётных (class1) и нечётных (class2) нажатий */
+.class1 {
+  background-color: #f6ebd3;
+}
+
+.class2 {
+  background-color: #e3cbb8;
+}
+
+/* Полужирное начертание для чётных строк по кнопке «Перекрасить» */
+.is-bold-row,
+.is-bold-row td,
+.is-bold-row th,
+.is-bold-row li {
+  font-weight: 700;
+}
+
+/* Разделение на блоки внутри Content */
+.dom-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dom-block {
+  padding: 1.25rem;
+  background-color: var(--color-paper-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.dom-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.dom-block__tag {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+  border: 1px solid var(--color-accent-border);
+  border-radius: 999px;
+}
+
+.dom-block h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.dom-block__desc {
+  margin-bottom: 0.9rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+/* Легенда классов и массив фраз в общей части */
+.dom-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.dom-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+.dom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+/* Задание 1: таблица фраз */
+.dom-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper-elevated);
+}
+
+.dom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.dom-table th,
+.dom-table td {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.dom-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+  background-color: var(--color-paper-soft);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.dom-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Задание 2: контейнер <div id="rand"> */
+.dom-rand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 3.25rem;
+  padding: 0.65rem;
+  background-color: var(--color-paper-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.dom-rand:empty::before {
+  content: 'Нажмите «Создать», чтобы добавить первый абзац <p>…';
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.dom-rand p {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.dom-rand p u,
+.dom-rand p em {
+  margin-right: 0.45rem;
+}
+
+/* Задание 3: блок в <aside> */
+.dom-aside-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dom-aside-card {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dom-aside-list-wrap {
+  min-height: 3.25rem;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--color-paper-soft);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.dom-nested-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  font-size: 0.92rem;
+}
+
+.dom-nested-list > li {
+  padding: 0.45rem 0.6rem;
+  margin-bottom: 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.dom-nested-list > li > ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
