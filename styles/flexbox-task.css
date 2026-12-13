@@ -1,0 +1,176 @@
+/* Задание 3. Flexbox без JS — Вариант 1 */
+
+.flex-scene-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flex-scene {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 200px;
+  height: 200px;
+  padding: 8px 6px 4px;
+  background-color: #ffffff;
+  border: 1px solid #d6d2cc;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.flex-scene:hover {
+  border-color: #6b9e47;
+  box-shadow: 0 6px 16px rgba(64, 110, 35, 0.18);
+}
+
+.flex-scene__left {
+  flex: 0 0 80px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.flex-scene__prince {
+  display: block;
+  width: 78px;
+  height: auto;
+  max-height: 164px;
+  object-fit: contain;
+}
+
+.flex-scene__right {
+  flex: 1 1 auto;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.flex-scene__word {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  white-space: nowrap;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 700;
+  color: #2f7d24;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.flex-scene__word--question {
+  top: 26px;
+  font-size: 16px;
+}
+
+.flex-scene__word--princess {
+  top: 10px;
+  font-size: 14px;
+}
+
+.flex-scene__frog {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 58px;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(44px) scale(0.82);
+  transition:
+    opacity 0.45s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flex-scene__princess {
+  position: relative;
+  display: block;
+  width: 100px;
+  height: auto;
+  max-height: 148px;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: bottom center;
+  transform: scale(0.3);
+  transition:
+    opacity 0.45s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Состояние 2: при наведении мыши */
+.flex-scene:hover .flex-scene__word--question {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.flex-scene:hover .flex-scene__frog {
+  opacity: 1;
+  transform: translateX(-18px) scale(1);
+}
+
+/* Состояние 3: при нажатии (удержание :active или клик по checkbox без JS) */
+.flex-scene:active .flex-scene__word--question,
+.flex-scene-toggle:checked + .flex-scene .flex-scene__word--question {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.flex-scene:active .flex-scene__frog,
+.flex-scene-toggle:checked + .flex-scene .flex-scene__frog {
+  opacity: 0;
+  transform: translateX(-18px) scale(0.35);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.flex-scene:active .flex-scene__word--princess,
+.flex-scene-toggle:checked + .flex-scene .flex-scene__word--princess {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.flex-scene:active .flex-scene__princess,
+.flex-scene-toggle:checked + .flex-scene .flex-scene__princess {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Поведение flex в последнем состоянии: поворачивается и возвращается */
+@keyframes flex-turn-and-return {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.flex-scene:active,
+.flex-scene-toggle:checked + .flex-scene {
+  animation: flex-turn-and-return 0.9s ease-in-out both;
+}
