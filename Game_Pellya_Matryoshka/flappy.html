@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru" data-palette="khokhloma">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Полёт матрёшки — Свободный режим | Game_Pellya_Matryoshka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="topbar__brand">
+          <span id="brand-logo" class="topbar__logo" aria-hidden="true"></span>
+          <span>
+            <span class="topbar__title">Полёт матрёшки</span>
+            <span class="topbar__sub">Свободный русский режим</span>
+          </span>
+        </a>
+
+        <div class="topbar__controls">
+          <div class="palette-switch" role="group" aria-label="Народная палитра">
+            <button type="button" class="palette-btn" data-palette-choice="khokhloma">Хохлома</button>
+            <button type="button" class="palette-btn" data-palette-choice="gzhel">Гжель</button>
+            <button type="button" class="palette-btn" data-palette-choice="emerald">Жостово</button>
+          </div>
+          <button type="button" id="sound-toggle" class="btn btn--sm">Звук: Вкл</button>
+          <a href="index.html" class="btn btn--sm">На заставку</a>
+          <a href="../tasks/coursework.html" class="btn btn--site">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.5 3L5.5 8L10.5 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            На сайт
+          </a>
+        </div>
+      </header>
+
+      <main class="flappy-grid">
+        <section class="card">
+          <div class="flappy-bar">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap">
+              <label for="flappy-player-input" style="font-size: 0.84rem; font-weight: 600">Игрок:</label>
+              <input
+                type="text"
+                id="flappy-player-input"
+                class="text-input"
+                maxlength="24"
+                style="width: 170px; padding: 0.35rem 0.65rem; font-size: 0.88rem"
+                placeholder="Имя игрока"
+              />
+            </div>
+
+            <div class="doll-picker" role="group" aria-label="Выбор цвета матрёшки">
+              <button type="button" class="doll-pick-btn is-active" data-doll-color="red">Алая</button>
+              <button type="button" class="doll-pick-btn" data-doll-color="blue">Синяя</button>
+              <button type="button" class="doll-pick-btn" data-doll-color="emerald">Изумрудная</button>
+              <button type="button" class="doll-pick-btn" data-doll-color="gold">Золотая</button>
+            </div>
+          </div>
+
+          <section class="hud-bar hud-bar--three" aria-label="Счёт свободного режима">
+            <div class="hud-stat">
+              <span class="hud-stat__label">Счёт</span>
+              <span id="flappy-score" class="hud-stat__value">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat__label">Ворота</span>
+              <span id="flappy-gates" class="hud-stat__value">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat__label">Лучший рекорд</span>
+              <span id="flappy-best" class="hud-stat__value">0</span>
+            </div>
+          </section>
+
+          <div id="flappy-stage-wrap" class="flappy-stage-wrap">
+            <button type="button" id="flappy-fs-btn" class="flappy-fs-btn">⛶ На весь экран</button>
+            <canvas id="flappy-canvas" class="flappy-canvas" width="720" height="460"></canvas>
+            <div id="flappy-overlay" class="flappy-overlay">
+              <div class="flappy-overlay__box">
+                <h2 id="flappy-overlay-title">Полёт матрёшки</h2>
+                <p id="flappy-overlay-text" style="margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--ink-muted)">
+                  Пролетайте сквозь расписные теремные ворота (+1) и ловите золотые яблочки (+3). Управление:
+                  <code>Пробел</code>, <code>↑</code> или клик по небу!
+                </p>
+                <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.55rem">
+                  <button type="button" id="flappy-start-btn" class="btn btn--primary">Полететь!</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 0.5rem;
+              margin-bottom: 0.85rem;
+            "
+          >
+            <div>
+              <h2>Рейтинг полёта</h2>
+              <p style="margin: 0; font-size: 0.82rem; color: var(--ink-muted)">
+                Отдельная таблица рекордов свободного режима.
+              </p>
+            </div>
+            <button type="button" id="flappy-clear-btn" class="btn btn--sm">Очистить</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rating-table">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Игрок</th>
+                  <th>Счёт</th>
+                  <th>Ворота</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody id="flappy-rating-tbody"></tbody>
+            </table>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/matryoshka.js"></script>
+    <script defer src="js/flappy.js"></script>
+  </body>
+</html>
