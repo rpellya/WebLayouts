@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Задание 5 — Атлас бонистики</title>
+    <title>Задание 5. Перетаскивание объектов — Атлас бонистики</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/drag-task.css" />
   </head>
   <body>
     <header class="site-header">
@@ -65,16 +66,56 @@
             <span aria-hidden="true">/</span>
             <span>Задание 5</span>
           </nav>
-          <h1>Задание 5</h1>
-          <p class="page-hero__lead">Тут будет задание 5.</p>
+          <h1>Задание 5. Перетаскивание объектов</h1>
+          <p class="page-hero__lead">Вариант 1. Собрать домик в любом месте контента (чистый JavaScript без библиотек).</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container task-sheet">
-          <article class="task-sheet__main">
-            <h2>Задание 5</h2>
-            <p>Тут будет задание 5.</p>
+          <article class="task-sheet__main content">
+            <h2>Условия задания</h2>
+            <ul>
+              <li>Реализовать перетаскивание объектов на странице сайта без использования сторонних библиотек.</li>
+              <li>Собственные векторные фигуры (7 элементов: стена, крыша, окно, три яруса и ствол ёлочки); базовые фигуры повёрнуты.</li>
+              <li><strong>Поворот фигур:</strong> клик по фигуре, прокрутка колеса мыши над ней, кнопки <code>↺ −45°</code> / <code>↻ +45°</code> или клавиша <code>R</code>.</li>
+              <li><strong>Сборка:</strong> домик и ёлочку можно собрать в любом месте рабочей области; при правильной сборке запускается анимация (свет в окне, звёзды и прыжок фигур).</li>
+            </ul>
+
+            <h3>Сборка композиции (Content)</h3>
+
+            <div class="puzzle-toolbar">
+              <div class="puzzle-toolbar__actions">
+                <button type="button" id="puzzle-rotate-left" class="btn btn--sm">↺ −45°</button>
+                <button type="button" id="puzzle-rotate-right" class="btn btn--sm">↻ +45°</button>
+                <button type="button" id="puzzle-shuffle" class="btn btn--sm btn--primary">Перемешать заново</button>
+              </div>
+              <span id="puzzle-selected-label" class="puzzle-toolbar__info">Фигура: Стена домика (45°)</span>
+            </div>
+
+            <div id="puzzle-board-wrap" class="puzzle-board-wrap">
+              <div id="puzzle-board" class="puzzle-board">
+                <p class="puzzle-board__caption">Собрать домик в любом месте</p>
+                <div class="puzzle-sparkles" aria-hidden="true">
+                  <span class="puzzle-sparkle">✦</span>
+                  <span class="puzzle-sparkle">★</span>
+                  <span class="puzzle-sparkle">✦</span>
+                  <span class="puzzle-sparkle">★</span>
+                  <span class="puzzle-sparkle">✦</span>
+                  <span class="puzzle-sparkle">✦</span>
+                </div>
+                <div class="puzzle-victory-banner" aria-live="polite">Домик и ёлочка собраны!</div>
+              </div>
+            </div>
+
+            <div class="puzzle-status">
+              <div class="puzzle-status__badges">
+                <span id="puzzle-house-badge" class="puzzle-badge">Домик: 0/3</span>
+                <span id="puzzle-tree-badge" class="puzzle-badge">Ёлочка: 0/4</span>
+              </div>
+              <span id="puzzle-state-text">Клик или колесо мыши поворачивают фигуру на 45°</span>
+            </div>
+
             <div class="task-card__actions">
               <a href="../index.html" class="btn btn--sm btn--primary">На главную (Задание 1)</a>
               <a href="index.html" class="btn btn--sm">Ко всем заданиям</a>
@@ -111,40 +152,79 @@
               </span>
               <span class="brand-link__text">
                 <span class="brand-link__title">Атлас бонистики</span>
-                <span class="brand-link__subtitle">Задание 5</span>
+                <span class="brand-link__subtitle">Архив банкнот 1885–1979</span>
               </span>
             </a>
-            <p>Архив исторических банкнот мира и учебные задания.</p>
+            <p>
+              Учебный сайт-архив исторических банкнот мира с 3D-осмотром, подборкой музейных источников и разделом
+              практических работ.
+            </p>
           </div>
-          <div>
-            <div class="site-footer__heading">Задания</div>
+
+          <div class="site-footer__col">
+            <div class="site-footer__heading">Задания 1–5</div>
             <ul class="site-footer__list">
-              <li><a href="../index.html">Задание 1</a></li>
-              <li><a href="index.html">Все задания</a></li>
-              <li><a href="task-2.html">Задание 2</a></li>
-              <li><a href="task-3.html">Задание 3</a></li>
-              <li><a href="task-4.html">Задание 4</a></li>
-              <li><a href="coursework.html">Курсовая работа</a></li>
+              <li><a href="../index.html">Задание 1 · Главная</a></li>
+              <li><a href="task-2.html">Задание 2 · Рисунок CSS</a></li>
+              <li><a href="task-3.html">Задание 3 · Flexbox</a></li>
+              <li><a href="task-4.html">Задание 4 · DOM</a></li>
+              <li><a href="task-5.html" aria-current="page">Задание 5 · Перетаскивание</a></li>
             </ul>
           </div>
-          <div>
-            <div class="site-footer__heading">Разделы главной</div>
+
+          <div class="site-footer__col">
+            <div class="site-footer__heading">Разделы и курсовая</div>
             <ul class="site-footer__list">
-              <li><a href="../index.html#catalog">Коллекция</a></li>
-              <li><a href="../index.html#inspector">3D-инспектор</a></li>
-              <li><a href="../index.html#essay">Очерк о графике</a></li>
+              <li><a href="index.html">Все задания и курсовая</a></li>
+              <li><a href="coursework.html">Курсовая работа</a></li>
+              <li><a href="../index.html#catalog">Витрина 10 банкнот</a></li>
+              <li><a href="../index.html#inspector">3D-инспектор и лупа</a></li>
+              <li><a href="../index.html#essay">Очерк о защитной графике</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <div class="site-footer__heading">Архивы и источники</div>
+            <ul class="site-footer__list">
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/Category:National_Numismatic_Collection"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Smithsonian Numismatic
+                </a>
+              </li>
+              <li>
+                <a href="https://museum.goznak.ru/" target="_blank" rel="noopener noreferrer">
+                  Музей истории денег (Гознак)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.geldmuseum-digital.at/" target="_blank" rel="noopener noreferrer">
+                  Geldmuseum Digital (OeNB)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.imes.boj.or.jp/cm/english/" target="_blank" rel="noopener noreferrer">
+                  Currency Museum (BoJ)
+                </a>
+              </li>
             </ul>
           </div>
         </div>
+
         <div class="site-footer__bottom">
           <span>
             © Copyright Pellya · Designed by
             <a href="https://github.com/rpellya" target="_blank" rel="noopener noreferrer">Pellya</a>
           </span>
+          <span>Изображения: Public Domain / Wikimedia Commons</span>
         </div>
       </div>
     </footer>
 
     <script src="../scripts/main.js"></script>
+    <script src="../scripts/drag-task.js"></script>
   </body>
 </html>

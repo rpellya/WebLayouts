@@ -1,0 +1,283 @@
+/* Задание 5. Перетаскивание объектов — Вариант 1 (Собрать домик) */
+
+.puzzle-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--color-paper-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.puzzle-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.puzzle-toolbar__info {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.puzzle-board-wrap {
+  position: relative;
+  padding: 4px;
+  border: 3px solid #ef7e22;
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.puzzle-board-wrap.is-solved {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 4px rgba(168, 124, 62, 0.22),
+    0 14px 32px rgba(110, 59, 35, 0.18);
+}
+
+.puzzle-board {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 224, 150, 0) 0%, transparent 60%),
+    #ffffff;
+  border-radius: calc(var(--radius-md) - 4px);
+  touch-action: none;
+  user-select: none;
+  transition: background 0.6s ease;
+}
+
+.puzzle-board-wrap.is-solved .puzzle-board {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 232, 168, 0.42) 0%, rgba(255, 248, 230, 0.25) 55%, #ffffff 100%);
+}
+
+.puzzle-board__caption {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0.6rem 0.75rem 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+/* Перетаскиваемые фигуры */
+.puzzle-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform-origin: center center;
+  transition:
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+  will-change: transform;
+}
+
+.puzzle-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.puzzle-piece:hover {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+}
+
+.puzzle-piece.is-selected {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.puzzle-piece.is-dragging {
+  cursor: grabbing;
+  z-index: 50 !important;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.24));
+}
+
+/* Приветственная анимация при верной сборке */
+@keyframes puzzle-celebrate-bounce {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  35% {
+    margin-top: -10px;
+  }
+  65% {
+    margin-top: 2px;
+  }
+}
+
+.puzzle-board-wrap.is-solved .puzzle-piece {
+  animation: puzzle-celebrate-bounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Тёплый свет в окне при сборке */
+.puzzle-piece--window .window-pane {
+  transition: fill 0.5s ease;
+}
+
+.puzzle-board-wrap.is-solved .puzzle-piece--window .window-pane {
+  fill: #ffe072;
+}
+
+.puzzle-board-wrap.is-solved .puzzle-piece--window {
+  filter: drop-shadow(0 0 10px rgba(255, 200, 56, 0.85));
+}
+
+/* Звёздочки-салют (появляются только при решении) */
+.puzzle-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity 0.4s ease;
+}
+
+.puzzle-board-wrap.is-solved .puzzle-sparkles {
+  opacity: 1;
+}
+
+@keyframes sparkle-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.9) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.2) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+.puzzle-sparkle {
+  position: absolute;
+  font-size: 1.25rem;
+  color: #e69500;
+  text-shadow: 0 0 8px rgba(255, 196, 46, 0.7);
+  animation: sparkle-float 1.8s ease-in-out infinite;
+}
+
+.puzzle-sparkle:nth-child(1) {
+  left: 14%;
+  top: 20%;
+  animation-delay: 0s;
+}
+
+.puzzle-sparkle:nth-child(2) {
+  left: 34%;
+  top: 14%;
+  animation-delay: 0.3s;
+}
+
+.puzzle-sparkle:nth-child(3) {
+  left: 62%;
+  top: 16%;
+  animation-delay: 0.6s;
+}
+
+.puzzle-sparkle:nth-child(4) {
+  left: 84%;
+  top: 22%;
+  animation-delay: 0.15s;
+}
+
+.puzzle-sparkle:nth-child(5) {
+  left: 24%;
+  top: 42%;
+  animation-delay: 0.45s;
+}
+
+.puzzle-sparkle:nth-child(6) {
+  left: 78%;
+  top: 40%;
+  animation-delay: 0.75s;
+}
+
+/* Баннер победы */
+.puzzle-victory-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 40;
+  transform: translateX(-50%) translateY(16px);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-paper-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(59, 34, 21, 0.24);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.puzzle-board-wrap.is-solved .puzzle-victory-banner {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Статус сборки под доской */
+.puzzle-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  margin-bottom: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.puzzle-status__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.puzzle-badge {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background-color: var(--color-paper-soft);
+}
+
+.puzzle-badge.is-ready {
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .puzzle-board {
+    height: 390px;
+  }
+}

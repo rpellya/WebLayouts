@@ -1,7 +1,7 @@
 @use '../base/variables' as *;
 
 .site-footer {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   padding-block: 3rem 2rem;
   background-color: $color-paper-soft;
   border-top: 1px solid $border-strong;
@@ -9,11 +9,16 @@
   &__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem 2rem;
+    align-items: start;
 
-    @media (min-width: $bp-md) {
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2.5rem;
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: $bp-lg) {
+      grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+      gap: 2.25rem;
     }
   }
 
@@ -21,21 +26,34 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.9rem;
+    gap: 0.85rem;
+
+    @media (min-width: 640px) and (max-width: ($bp-lg - 1px)) {
+      grid-column: 1 / -1;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid $border-hairline;
+    }
 
     p {
-      max-width: 42ch;
+      max-width: 38ch;
       margin: 0;
       color: $color-ink-muted;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
+  }
+
+  &__col {
+    min-width: 0;
   }
 
   &__heading {
     margin-bottom: 0.8rem;
     font-family: $font-mono;
     font-size: 0.74rem;
+    font-weight: 500;
     letter-spacing: 0.08em;
+    line-height: 1.3;
     text-transform: uppercase;
     color: $color-ink-muted;
   }
@@ -49,13 +67,23 @@
     gap: 0.45rem;
 
     a {
+      display: inline-block;
       text-decoration: none;
       color: $color-ink;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: color 0.16s ease;
 
       &:hover {
         color: $color-accent;
         text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      &.is-active,
+      &[aria-current='page'] {
+        color: $color-accent;
+        font-weight: 600;
       }
     }
   }
@@ -64,7 +92,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    margin-top: 2.5rem;
+    margin-top: 2.25rem;
     padding-top: 1.25rem;
     border-top: 1px solid $border-subtle;
     font-family: $font-mono;
@@ -78,7 +106,14 @@
     }
 
     a {
+      color: $color-ink;
       font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+
+      &:hover {
+        color: $color-accent;
+      }
     }
   }
 }
