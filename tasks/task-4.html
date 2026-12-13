@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Задание 4 — Атлас бонистики</title>
+    <title>Задание 4. DOM — Атлас бонистики</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/dom-task.css" />
   </head>
   <body>
     <header class="site-header">
@@ -65,16 +66,89 @@
             <span aria-hidden="true">/</span>
             <span>Задание 4</span>
           </nav>
-          <h1>Задание 4</h1>
-          <p class="page-hero__lead">Тут будет задание 4.</p>
+          <h1>Задание 4. DOM</h1>
+          <p class="page-hero__lead">
+            Работа с DOM-деревом: общее задание и три разделённых практических блока (Таблица, &lt;div id="rand"&gt; и
+            многоуровневый список в aside).
+          </p>
         </div>
       </section>
 
       <section class="section">
         <div class="container task-sheet">
-          <article class="task-sheet__main">
-            <h2>Задание 4</h2>
-            <p>Тут будет задание 4.</p>
+          <article class="task-sheet__main content">
+            <div class="dom-sections">
+              <!-- Общая часть -->
+              <section class="dom-block" aria-labelledby="dom-common-title">
+                <div class="dom-block__header">
+                  <h2 id="dom-common-title">Общая часть (для всех вариантов)</h2>
+                  <span class="dom-block__tag">Базовые правила DOM</span>
+                </div>
+                <p class="dom-block__desc">
+                  Используются два параллельных массива: латинских высказываний и их русских переводов (4 базовых + 2
+                  дополнительных). Фразы добавляются в случайном, не повторяющемся порядке; по окончании выводится
+                  <code>alert("Фразы закончились")</code>. Чётные нажатия применяют <code>class1</code>, нечётные —
+                  <code>class2</code>. Кнопка «Перекрасить» делает чётные строки полужирными.
+                </p>
+                <div class="dom-legend" aria-label="Примеры фоновых классов">
+                  <span class="dom-legend__item class2">1, 3, 5… нажатие → class2</span>
+                  <span class="dom-legend__item class1">2, 4, 6… нажатие → class1</span>
+                </div>
+              </section>
+
+              <!-- Задание 1 -->
+              <section class="dom-block" aria-labelledby="dom-task-1-title">
+                <div class="dom-block__header">
+                  <h2 id="dom-task-1-title">Задание 1. Таблица в Content</h2>
+                  <span class="dom-block__tag">Content · &lt;table&gt;</span>
+                </div>
+                <p class="dom-block__desc">
+                  В части <code>content</code> создана таблица с заголовочной строкой «латинский язык» и «русский
+                  язык». По нажатию на «Создать» добавляется новая строка в случайном порядке, по нажатию на «Перекрасить»
+                  у всех чётных строк включается полужирное начертание.
+                </p>
+
+                <div class="dom-controls">
+                  <button type="button" id="task4-1-create" class="btn btn--sm btn--primary">Создать</button>
+                  <button type="button" id="task4-1-recolor" class="btn btn--sm">Перекрасить</button>
+                  <button type="button" id="task4-1-reset" class="btn btn--sm">Очистить</button>
+                </div>
+
+                <div class="dom-table-wrap">
+                  <table class="dom-table">
+                    <thead>
+                      <tr>
+                        <th>латинский язык</th>
+                        <th>русский язык</th>
+                      </tr>
+                    </thead>
+                    <tbody id="task4-table-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- Задание 2 -->
+              <section class="dom-block" aria-labelledby="dom-task-2-title">
+                <div class="dom-block__header">
+                  <h2 id="dom-task-2-title">Задание 2. Контейнер &lt;div id="rand"&gt;</h2>
+                  <span class="dom-block__tag">Content · &lt;div id="rand"&gt;</span>
+                </div>
+                <p class="dom-block__desc">
+                  Внутри <code>&lt;div id="rand"&gt;</code> по кнопке «Создать» добавляется новый <code>&lt;p&gt;</code>
+                  с уникальным нумерованным <code>id</code> (<code>phrase-0</code>, <code>phrase-1</code>…). Номер
+                  фразы (<code>n=0</code>) подчёркнут, латинский текст — курсивом, русский — обычным начертанием.
+                </p>
+
+                <div class="dom-controls">
+                  <button type="button" id="task4-2-create" class="btn btn--sm btn--primary">Создать</button>
+                  <button type="button" id="task4-2-recolor" class="btn btn--sm">Перекрасить</button>
+                  <button type="button" id="task4-2-reset" class="btn btn--sm">Очистить</button>
+                </div>
+
+                <div id="rand" class="dom-rand"></div>
+              </section>
+            </div>
+
             <div class="task-card__actions">
               <a href="../index.html" class="btn btn--sm btn--primary">На главную (Задание 1)</a>
               <a href="index.html" class="btn btn--sm">Ко всем заданиям</a>
@@ -82,16 +156,42 @@
           </article>
 
           <aside class="task-sheet__aside">
-            <h2>Все задания</h2>
-            <ul class="site-footer__list">
-              <li><a href="index.html">Список заданий</a></li>
-              <li><a href="../index.html">Задание 1</a></li>
-              <li><a href="task-2.html">Задание 2</a></li>
-              <li><a href="task-3.html">Задание 3</a></li>
-              <li><a href="task-4.html">Задание 4 (текущая)</a></li>
-              <li><a href="task-5.html">Задание 5</a></li>
-              <li><a href="coursework.html">Курсовая работа</a></li>
-            </ul>
+            <div class="dom-aside-stack">
+              <div>
+                <h2>Все задания</h2>
+                <ul class="site-footer__list">
+                  <li><a href="index.html">Список заданий</a></li>
+                  <li><a href="../index.html">Задание 1</a></li>
+                  <li><a href="task-2.html">Задание 2</a></li>
+                  <li><a href="task-3.html">Задание 3</a></li>
+                  <li><a href="task-4.html">Задание 4 (текущая)</a></li>
+                  <li><a href="task-5.html">Задание 5</a></li>
+                  <li><a href="coursework.html">Курсовая работа</a></li>
+                </ul>
+              </div>
+
+              <!-- Задание 3 -->
+              <section class="dom-aside-card" aria-labelledby="dom-task-3-title">
+                <div class="dom-block__header">
+                  <h2 id="dom-task-3-title">Задание 3. Список в Aside</h2>
+                  <span class="dom-block__tag">Aside · &lt;ol&gt; + &lt;ul&gt;</span>
+                </div>
+                <p class="dom-block__desc">
+                  В части <code>aside</code> находится нумерованный список. По кнопке «Создать» добавляется пункт с
+                  латинской фразой и вложенным маркированным подпунктом с переводом.
+                </p>
+
+                <div class="dom-controls">
+                  <button type="button" id="task4-3-create" class="btn btn--sm btn--primary">Создать</button>
+                  <button type="button" id="task4-3-recolor" class="btn btn--sm">Перекрасить</button>
+                  <button type="button" id="task4-3-reset" class="btn btn--sm">Очистить</button>
+                </div>
+
+                <div class="dom-aside-list-wrap">
+                  <ol id="aside-phrases" class="dom-nested-list"></ol>
+                </div>
+              </section>
+            </div>
           </aside>
         </div>
       </section>
@@ -146,5 +246,6 @@
     </footer>
 
     <script src="../scripts/main.js"></script>
+    <script src="../scripts/dom-task.js"></script>
   </body>
 </html>
