@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Задание 2 — Атлас бонистики</title>
+    <title>Задание 2. Рисунок CSS — Атлас бонистики</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/pic.css" />
   </head>
   <body>
     <header class="site-header">
@@ -65,16 +66,56 @@
             <span aria-hidden="true">/</span>
             <span>Задание 2</span>
           </nav>
-          <h1>Задание 2</h1>
-          <p class="page-hero__lead">Тут будет задание 2.</p>
+          <h1>Задание 2. Рисунок CSS</h1>
+          <p class="page-hero__lead">Вариант 1 — иллюстрация средствами CSS в отдельной таблице стилей pic.css.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container task-sheet">
-          <article class="task-sheet__main">
-            <h2>Задание 2</h2>
-            <p>Тут будет задание 2.</p>
+          <article class="task-sheet__main content">
+            <h2>Условия задания</h2>
+            <ul>
+              <li>Создать рисунок с помощью стилевой таблицы <code>pic.css</code>.</li>
+              <li>Базовый размер рисунка — <code>200×200 px</code>.</li>
+              <li>Рисунок разместить в части <code>Content</code>.</li>
+              <li>Вариант 1: собачка на тумбе.</li>
+            </ul>
+
+            <h3>Результат (Content)</h3>
+            <div class="pic-showcase">
+              <div
+                class="pic-canvas"
+                role="img"
+                aria-label="Собачка на оранжевой тумбе, выполненная средствами CSS (Вариант 1)"
+              >
+                <div class="pic-dog">
+                  <div class="pic-dog__tail"></div>
+                  <div class="pic-dog__ear-back"></div>
+                  <div class="pic-dog__leg pic-dog__leg--front"></div>
+                  <div class="pic-dog__leg pic-dog__leg--back"></div>
+                  <div class="pic-dog__body"></div>
+                  <div class="pic-dog__paw pic-dog__paw--front"></div>
+                  <div class="pic-dog__paw pic-dog__paw--back"></div>
+                  <div class="pic-dog__head"></div>
+                  <div class="pic-dog__snout"></div>
+                  <div class="pic-dog__nose"></div>
+                  <div class="pic-dog__eye"></div>
+                  <div class="pic-dog__ear-front"></div>
+                </div>
+                <div class="pic-pedestal">
+                  <div class="pic-pedestal__lines"></div>
+                  <div class="pic-pedestal__triangles">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="pic-pedestal__base"></div>
+                </div>
+              </div>
+              <p class="pic-showcase__caption">Вариант 1 · 200 × 200 px · styles/pic.css</p>
+            </div>
+
             <div class="task-card__actions">
               <a href="../index.html" class="btn btn--sm btn--primary">На главную (Задание 1)</a>
               <a href="index.html" class="btn btn--sm">Ко всем заданиям</a>

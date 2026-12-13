@@ -1,0 +1,219 @@
+/* Задание 2. Рисунок CSS — Вариант 1 (Собачка на тумбе)
+   Базовый размер холста: 200x200px */
+
+.pic-canvas {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #d6d2cc;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.pic-canvas *,
+.pic-canvas *::before,
+.pic-canvas *::after {
+  box-sizing: border-box;
+}
+
+/* Тумба (подставка) */
+.pic-pedestal {
+  position: absolute;
+  left: 79px;
+  top: 135px;
+  width: 58px;
+  height: 44px;
+  background: linear-gradient(180deg, #f07e24 0%, #e5711a 100%);
+  border-radius: 5px 5px 0 0;
+  z-index: 2;
+}
+
+/* Нижний плинтус тумбы */
+.pic-pedestal__base {
+  position: absolute;
+  left: -4px;
+  bottom: -4px;
+  width: 66px;
+  height: 8px;
+  background-color: #e5711a;
+  border-radius: 4px;
+}
+
+/* Три горизонтальные полосы на тумбе */
+.pic-pedestal__lines {
+  position: absolute;
+  left: 11px;
+  top: 9px;
+  width: 36px;
+  height: 3px;
+  background-color: #9e4f16;
+  border-radius: 2px;
+  box-shadow:
+    0 6px 0 0 #9e4f16,
+    0 12px 0 0 #9e4f16;
+}
+
+/* Три треугольника на тумбе */
+.pic-pedestal__triangles {
+  position: absolute;
+  left: 9px;
+  bottom: 7px;
+  display: flex;
+  gap: 5px;
+}
+
+.pic-pedestal__triangles span {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid #9e4f16;
+}
+
+/* Собачка */
+.pic-dog {
+  position: absolute;
+  inset: 0;
+}
+
+/* Хвост */
+.pic-dog__tail {
+  position: absolute;
+  left: 127px;
+  top: 56px;
+  width: 18px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 6px 2px 0 1px #855c42;
+  transform: rotate(16deg);
+  z-index: 1;
+}
+
+/* Туловище */
+.pic-dog__body {
+  position: absolute;
+  left: 82px;
+  top: 73px;
+  width: 56px;
+  height: 29px;
+  background: radial-gradient(ellipse at 45% 35%, #946a4e 0%, #7d563c 100%);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+/* Ноги */
+.pic-dog__leg {
+  position: absolute;
+  top: 96px;
+  width: 13px;
+  height: 36px;
+  background: linear-gradient(180deg, #6d4933 0%, #e5d2bd 52%, #7d563c 100%);
+  border-radius: 6px;
+  z-index: 2;
+}
+
+.pic-dog__leg--front {
+  left: 89px;
+  transform: rotate(8deg);
+}
+
+.pic-dog__leg--back {
+  left: 117px;
+  transform: rotate(-12deg);
+}
+
+/* Лапы (на тумбе) */
+.pic-dog__paw {
+  position: absolute;
+  top: 128px;
+  width: 18px;
+  height: 9px;
+  background: radial-gradient(ellipse at 50% 25%, #efe0cf 0%, #9b7355 60%, #6d4933 100%);
+  border-radius: 9px 9px 2px 2px;
+  z-index: 3;
+}
+
+.pic-dog__paw--front {
+  left: 82px;
+}
+
+.pic-dog__paw--back {
+  left: 117px;
+}
+
+/* Дальнее ухо / шея */
+.pic-dog__ear-back {
+  position: absolute;
+  left: 74px;
+  top: 47px;
+  width: 22px;
+  height: 36px;
+  background: linear-gradient(160deg, #b89470 0%, #8f6b4b 100%);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Голова */
+.pic-dog__head {
+  position: absolute;
+  left: 75px;
+  top: 38px;
+  width: 24px;
+  height: 26px;
+  background: radial-gradient(circle at 40% 35%, #b5916e 0%, #8e6949 100%);
+  border-radius: 50%;
+  z-index: 4;
+}
+
+/* Морда */
+.pic-dog__snout {
+  position: absolute;
+  left: 52px;
+  top: 46px;
+  width: 34px;
+  height: 21px;
+  background: linear-gradient(135deg, #d7c0a6 0%, #b5916e 75%, #997454 100%);
+  border-radius: 4px 10px 6px 5px;
+  transform: rotate(-8deg);
+  z-index: 4;
+}
+
+/* Нос */
+.pic-dog__nose {
+  position: absolute;
+  left: 51px;
+  top: 46px;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 35% 35%, #754e34 0%, #4d301d 100%);
+  border-radius: 50%;
+  z-index: 5;
+}
+
+/* Глаз */
+.pic-dog__eye {
+  position: absolute;
+  left: 77px;
+  top: 43px;
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle at 35% 35%, #593d29 0%, #2e1d12 100%);
+  border-radius: 50%;
+  z-index: 5;
+}
+
+/* Переднее ухо */
+.pic-dog__ear-front {
+  position: absolute;
+  left: 83px;
+  top: 44px;
+  width: 20px;
+  height: 39px;
+  background: radial-gradient(ellipse at 45% 30%, #faf6f0 0%, #e0ceb9 48%, #9c7a5b 100%);
+  border-radius: 50%;
+  z-index: 6;
+}
