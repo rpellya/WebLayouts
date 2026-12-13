@@ -1,0 +1,77 @@
+// Все цвета вынесены в CSS-переменные в :root для удобной поддержки тем в будущем.
+// SCSS-переменные ссылаются на них, чтобы стили оставались едиными во всех модулях.
+
+:root {
+  --color-paper: #f6f1e8;
+  --color-paper-soft: #ebe3d5;
+  --color-paper-elevated: #fcf9f3;
+  --color-header-bg: rgba(246, 241, 232, 0.94);
+  --color-badge-bg: rgba(252, 249, 243, 0.92);
+
+  --color-ink: #221b16;
+  --color-ink-muted: #5e5045;
+  --color-ink-faint: #847364;
+
+  --color-accent: #6e3b23;
+  --color-accent-deep: #4e2816;
+  --color-accent-tint: rgba(110, 59, 35, 0.09);
+  --color-accent-border: rgba(110, 59, 35, 0.36);
+  --color-accent-soft: rgba(110, 59, 35, 0.15);
+
+  --color-brass: #a87c3e;
+  --color-brass-tint: rgba(168, 124, 62, 0.16);
+  --color-brass-soft: rgba(168, 124, 62, 0.42);
+
+  --border-subtle: rgba(34, 27, 22, 0.14);
+  --border-strong: rgba(34, 27, 22, 0.28);
+  --border-hairline: rgba(34, 27, 22, 0.08);
+  --grid-line: rgba(34, 27, 22, 0.045);
+
+  --shadow-paper-color: rgba(34, 27, 22, 0.09);
+  --shadow-note-color: rgba(24, 18, 13, 0.22);
+  --glow-warm: rgba(168, 124, 62, 0.06);
+  --glow-accent: rgba(110, 59, 35, 0.045);
+
+  --font-serif: 'Literata', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+$color-paper: var(--color-paper);
+$color-paper-soft: var(--color-paper-soft);
+$color-paper-elevated: var(--color-paper-elevated);
+$color-header-bg: var(--color-header-bg);
+$color-badge-bg: var(--color-badge-bg);
+
+$color-ink: var(--color-ink);
+$color-ink-muted: var(--color-ink-muted);
+$color-ink-faint: var(--color-ink-faint);
+
+$color-accent: var(--color-accent);
+$color-accent-deep: var(--color-accent-deep);
+$color-accent-tint: var(--color-accent-tint);
+$color-accent-border: var(--color-accent-border);
+$color-accent-soft: var(--color-accent-soft);
+
+$color-brass: var(--color-brass);
+$color-brass-tint: var(--color-brass-tint);
+$color-brass-soft: var(--color-brass-soft);
+
+$border-subtle: var(--border-subtle);
+$border-strong: var(--border-strong);
+$border-hairline: var(--border-hairline);
+$grid-line: var(--grid-line);
+
+$font-serif: var(--font-serif);
+$font-sans: var(--font-sans);
+$font-mono: var(--font-mono);
+
+$container-max: 1220px;
+$radius-sm: 4px;
+$radius-md: 8px;
+
+$shadow-paper: 0 10px 28px var(--shadow-paper-color), 0 2px 6px var(--border-hairline);
+$shadow-note: 0 22px 46px var(--shadow-note-color), 0 4px 12px var(--border-subtle);
+
+$bp-md: 768px;
+$bp-lg: 1024px;

@@ -3,11 +3,486 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WebLayouts</title>
+    <title>Атлас бонистики — Топ-10 красивейших исторических банкнот мира</title>
+    <meta
+      name="description"
+      content="Интерактивный архив десяти выдающихся исторических банкнот мира (1885–1979): 3D-осмотр аверса и реверса, история гравюры и проверенные музейные источники."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
   </head>
   <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand-link" aria-label="Атлас бонистики — на главную">
+          <span class="css-logo" aria-hidden="true">
+            <span class="css-logo__watermark"></span>
+            <span class="css-logo__guilloche"></span>
+            <span class="css-logo__seal">
+              <span class="css-logo__monogram"></span>
+            </span>
+          </span>
+          <span class="brand-link__text">
+            <span class="brand-link__title">Атлас бонистики</span>
+            <span class="brand-link__subtitle">Архив банкнот 1885–1979</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>Меню</span>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link is-active" href="#catalog">Коллекция</a></li>
+            <li><a class="site-nav__link" href="#inspector">3D-инспектор</a></li>
+            <li><a class="site-nav__link" href="#essay">Очерк о графике</a></li>
+            <li><a class="site-nav__link site-nav__link--accent" href="tasks/index.html">Задания и курсовая</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
     <main>
-      <h1>Hello, World!</h1>
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <span class="section-eyebrow">Кураторский архив · 10 стран мира</span>
+            <h1 class="hero__title">Топ-10 шедевров исторических банкнот мира</h1>
+            <p class="hero__lead">
+              Редкие и вышедшие из обращения купюры XIX–XX веков, которые создавали не просто как платёжное средство,
+              а как карманную гравюру, живопись и архитектурную графику. Выбирайте страну происхождения, вращайте
+              банкноту в 3D и изучайте детали по музейным архивам.
+            </p>
+            <div class="hero__actions">
+              <button type="button" id="hero-inspect-btn" class="btn btn--primary">Открыть в 3D-инспекторе</button>
+              <a href="#catalog" class="btn">Выбрать страну</a>
+              <a href="#essay" class="btn">Читать очерк о графике</a>
+            </div>
+            <div class="hero__stats" aria-label="Сводка по коллекции">
+              <div class="stat-item">
+                <span class="stat-item__value">10 стран</span>
+                <span class="stat-item__label">Европа, Америка и Азия</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__value">1885–1979</span>
+                <span class="stat-item__label">Исторические выпуски</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__value">20 сторон</span>
+                <span class="stat-item__label">Аверс и реверс в деталях</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-showcase" aria-label="Избранный экземпляр коллекции">
+            <div class="hero-showcase__meta">
+              <span id="hero-preview-country">№ 01 · США</span>
+              <span id="hero-preview-meta">1896 · 187 × 79 мм</span>
+            </div>
+            <div class="hero-showcase__frame">
+              <img
+                id="hero-preview-img"
+                src="assets/images/banknotes/usa-1896-obverse.jpg"
+                alt="США — 1 доллар (1896), Educational Series"
+              />
+            </div>
+            <div class="hero-showcase__caption">
+              <div>
+                <strong id="hero-preview-title">1 доллар — Educational Series</strong>
+                <span>Нажмите, чтобы рассмотреть аверс и реверс в 3D</span>
+              </div>
+              <a href="#inspector" class="btn btn--sm">К стенду</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="catalog" class="section" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">Раздел I · География и эпохи</span>
+              <h2 id="catalog-heading">Витрина коллекции по странам</h2>
+            </div>
+            <p class="section-head__lead">
+              Отфильтруйте подборку по стране происхождения или откройте любую купюру в интерактивном стенде ниже.
+            </p>
+          </div>
+
+          <div id="country-filters" class="country-filter" role="group" aria-label="Фильтр банкнот по стране"></div>
+          <div id="catalog-grid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <section id="inspector" class="section" aria-labelledby="inspector-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">Раздел II · Детальный осмотр</span>
+              <h2 id="inspector-heading">3D-инспектор и историческое досье</h2>
+            </div>
+            <p class="section-head__lead">
+              Перетаскивайте купюру мышью или пальцем, переворачивайте её на реверс и включайте оптическую лупу 2.4× для
+              изучения микрогравюры.
+            </p>
+          </div>
+
+          <div class="inspector__switcher">
+            <div class="inspector__select-group">
+              <label for="inspector-select">Выбор экземпляра:</label>
+              <select id="inspector-select"></select>
+            </div>
+            <div class="inspector__nav-btns">
+              <button type="button" id="btn-prev-note" class="btn btn--sm">← Предыдущая</button>
+              <button type="button" id="btn-next-note" class="btn btn--sm">Следующая →</button>
+            </div>
+          </div>
+
+          <div class="inspector__workspace">
+            <div class="stage-panel">
+              <div class="stage-panel__top">
+                <span id="inspector-side-label">Сторона: Лицевая (Аверс)</span>
+                <span id="inspector-angle-label">Угол: 0°</span>
+              </div>
+
+              <div id="inspector-viewport" class="stage-panel__viewport" aria-label="Интерактивная 3D-сцена осмотра банкноты">
+                <div id="note-3d" class="note-3d">
+                  <div class="note-3d__face note-3d__face--front">
+                    <img
+                      id="inspector-obverse-img"
+                      src="assets/images/banknotes/usa-1896-obverse.jpg"
+                      alt="Лицевая сторона банкноты"
+                    />
+                  </div>
+                  <div class="note-3d__face note-3d__face--back">
+                    <img
+                      id="inspector-reverse-img"
+                      src="assets/images/banknotes/usa-1896-reverse.jpg"
+                      alt="Оборотная сторона банкноты"
+                    />
+                  </div>
+                </div>
+                <div id="inspector-loupe" class="loupe-lens" aria-hidden="true"></div>
+              </div>
+
+              <p class="stage-panel__hint">
+                Подсказка: потяните купюру по экрану для вращения на 360° или активируйте лупу для осмотра штрихов.
+              </p>
+
+              <div class="stage-controls">
+                <div class="stage-controls__buttons">
+                  <button type="button" id="btn-flip-note" class="btn btn--sm btn--primary">
+                    Перевернуть (Аверс / Реверс)
+                  </button>
+                  <button type="button" id="btn-zoom-note" class="btn btn--sm" aria-pressed="false">
+                    Осмотр деталей 2.4×
+                  </button>
+                  <button type="button" id="btn-reset-note" class="btn btn--sm">Сбросить ракурс</button>
+                </div>
+
+                <div class="stage-controls__slider-row">
+                  <label for="inspector-angle-slider">Поворот:</label>
+                  <input id="inspector-angle-slider" type="range" min="0" max="360" value="0" />
+                  <span id="inspector-angle-value">0°</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="dossier" aria-live="polite">
+              <div class="dossier__header">
+                <div id="dossier-country" class="dossier__country">№ 01 · США</div>
+                <h3 id="dossier-title" class="dossier__title">Educational Series: «История наставляет юность»</h3>
+                <p id="dossier-subtitle" class="dossier__subtitle"></p>
+              </div>
+
+              <dl class="dossier__specs">
+                <div class="dossier__spec-item">
+                  <dt>Год выпуска</dt>
+                  <dd id="dossier-year">1896</dd>
+                </div>
+                <div class="dossier__spec-item">
+                  <dt>Номинал</dt>
+                  <dd id="dossier-denomination">1 доллар</dd>
+                </div>
+                <div class="dossier__spec-item">
+                  <dt>Физический формат</dt>
+                  <dd id="dossier-dimensions">187 × 79 мм</dd>
+                </div>
+                <div class="dossier__spec-item">
+                  <dt>Статус обращения</dt>
+                  <dd id="dossier-status">Выведена</dd>
+                </div>
+                <div class="dossier__spec-item">
+                  <dt>Художник и гравёр</dt>
+                  <dd id="dossier-artist">Уилл Хикок Лоу</dd>
+                </div>
+                <div class="dossier__spec-item">
+                  <dt>Эмитент</dt>
+                  <dd id="dossier-issuer">Бюро гравировки и печати США</dd>
+                </div>
+              </dl>
+
+              <div class="dossier__history">
+                <h4>Историческая справка</h4>
+                <p id="dossier-history"></p>
+
+                <div class="dossier__sides">
+                  <div class="dossier__side-box">
+                    <strong>Аверс (лицевая сторона)</strong>
+                    <p id="dossier-obverse-caption"></p>
+                  </div>
+                  <div class="dossier__side-box">
+                    <strong>Реверс (оборотная сторона)</strong>
+                    <p id="dossier-reverse-caption"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier__sources">
+                <h4>Проверенные источники и архивы</h4>
+                <ul id="dossier-sources"></ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="essay" class="section" aria-labelledby="essay-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">Раздел III · Искусство защитной графики</span>
+              <h2 id="essay-heading">Бумажная архитектура: как рождается красота старых банкнот</h2>
+            </div>
+            <p class="section-head__lead">
+              Редакционный разбор гравюры, гильоширования, полихромной печати и композиции исторических денег на пяти
+              архивных примерах.
+            </p>
+          </div>
+
+          <article class="essay-article">
+            <p class="essay-article__intro">
+              На рубеже XIX и XX столетий бумажные деньги перестали быть скромными расписками казначейства. Чтобы
+              защитить купюры от стремительно развивавшейся фотолитографии, центральные банки обратились к лучшим
+              академическим живописцам, мастерам ар-нуво и гравёрам-виртуозам. Так возникла особая художественная
+              дисциплина на стыке прикладной эстетики и криптографии бумаги.
+            </p>
+
+            <div class="essay-article__body">
+              <figure class="essay-figure essay-figure--left">
+                <img
+                  src="assets/images/editorial/rus-1910-katenka.jpg"
+                  alt="Государственный кредитный билет Российской империи 100 рублей 1910 года («Катенька») с портретом Екатерины II"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <strong>Рис. 1 · Портретная композиция и масштаб</strong>
+                  Сто рублей 1910 года («Катенька») — классический образец позднеимперской многокрасочной печати с
+                  овальным медальоном Екатерины II и свободным белым полем под водяной знак.
+                </figcaption>
+              </figure>
+
+              <p>
+                Первым рубежом защиты всегда оставался физический масштаб и многослойная структура листа. Крупноформатные
+                российские билеты 1910–1912 годов или шведские 1000 крон напоминали настоящие гравированные эстампы: их
+                площадь позволяла выстроить полноценную архитектурную раму с картушами, аллегорическими статуями и
+                незапечатанным купонным полем, где на просвет читался многотоновый водяной знак. Не случайно в эпоху
+                Прекрасной эпохи бумажную купюру воспринимали как символ устойчивости золотого стандарта — каждая деталь
+                листа должна была внушать доверие ещё до прочтения номинала.
+              </p>
+
+              <p>
+                Особое место в истории бонистики заняла углублённая металлографическая печать. В отличие от плоской
+                литографии, мастер-гравёр вручную вырезал рисунок зеркально на стальной пластине резцом-штихелем. При
+                высоком давлении густая краска ложилась на бумагу ощутимым рельефом: тактильность штрихов и сегодня
+                выдаёт подлинник на ощупь, а плотность параллельных и перекрёстных линий передаёт светотень не хуже
+                живописного полотна.
+              </p>
+
+              <figure class="essay-figure essay-figure--right">
+                <img
+                  src="assets/images/editorial/detail-engraving-usa.jpg"
+                  alt="Макрофрагмент металлографической гравюры на банкноте США 1 доллар 1896 года"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <strong>Рис. 2 · Ручная стальная металлография</strong>
+                  Увеличенный фрагмент американской серии «Educational Series» (1896): объём складок одежды и листвы
+                  построен тысячами микроштрихов разной толщины и наклона.
+                </figcaption>
+              </figure>
+
+              <p>
+                Именно на стыке ручной гравюры и механической геометрии проявился главный эстетический конфликт конца XIX
+                века. В Соединённых Штатах художники вроде Уилла Хикока Лоу освободили поле купюры от привычных
+                циркульных сеток ради панорамных аллегорий. Однако хранители безопасности Бюро гравировки и печати
+                опасались, что открытые светлые участки проще подделать вручную. В Европе этот спор решили иначе — не
+                отказываясь от живого рисунка, его вплели в сложную математическую орнаментику.
+              </p>
+
+              <blockquote>
+                «Красивыми они могут быть, защищёнными — обязаны»: эта формула венского сецессиона определила облик
+                европейских банкнот на целое столетие вперёд.
+              </blockquote>
+
+              <h3>Гильош, полихромия и приход национального модерна</h3>
+
+              <p>
+                Математической основой защитного фона стал гильош — непрерывные замкнутые кружевные узоры, которые
+                нарезались на гильоширной машине с точностью до долей миллиметра. При смене угла или попытке перерисовать
+                розетку от руки ритм мгновенно нарушался. Когда к этому добавилась полихромная орловская и многопроходная
+                печать с плавным переходом красок (как на 100 франках Мерсона или в германских выпусках 1910 года),
+                художники получили в руки сложную палитру, недоступную для чёрно-белого фотоаппарата фальшивомонетчика.
+              </p>
+
+              <div class="essay-pair">
+                <figure class="essay-figure">
+                  <img
+                    src="assets/images/editorial/detail-guilloche-deu.jpg"
+                    alt="Деталь растительного орнамента, микроцифр и аллегории на 1000 марках Германии 1910 года"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <strong>Рис. 3 · Орнаментальный фриз и микротекст</strong>
+                    Фрагмент германской рейхсбанкноты 1910 г.: повторяющиеся медальоны «1000» по кайме страхуют
+                    аллегорическую фигуру Мореплавания от ретуши.
+                  </figcaption>
+                </figure>
+
+                <figure class="essay-figure">
+                  <img
+                    src="assets/images/editorial/detail-mucha-slavia.jpg"
+                    alt="Портрет Славии в орнаментальной арке Альфонса Мухи на банкноте 100 крон 1920 года"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <strong>Рис. 4 · Синтез модерна и защиты</strong>
+                    «Славия» Альфонса Мухи (1920): плавные линии ар-нуво и славянская символика органично вписаны в
+                    плотную растровую сетку.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <p>
+                Во второй половине XX века язык банкнот пережил ещё одну трансформацию. На смену барочным картушам
+                пришли строгие модульные сетки, асимметрия и научные диаграммы — как в шестой серии швейцарских франков
+                Эрнста и Урсулы Хистанд. Но даже в самой лаконичной современной композиции сохраняется живая преемственность
+                с эпохой начала XX века, когда швейцарские и центральноевропейские банки впервые превратили повседневный
+                денежный знак в компактную национальную галерею.
+              </p>
+
+              <figure class="essay-figure essay-figure--wide">
+                <img
+                  src="assets/images/editorial/che-1914-tell.jpg"
+                  alt="Швейцарская банкнота 5 франков 1914 года с изображением Вильгельма Телля в круглом медальоне"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <strong>Рис. 5 · Переход к графическому единству</strong>
+                  Пять швейцарских франков 1914 года (дизайн С. Бальцера для типографии Orell Füssli по мотивам
+                  памятника Вильгельму Теллю Рихарда Кисслинга): плотное трёхъязычное поле и цветная кружевная рамка
+                  уже предвещают строгую швейцарскую школу графики XX века.
+                </figcaption>
+              </figure>
+              <div class="essay-clearfix"></div>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="index.html" class="brand-link" aria-label="Атлас бонистики — к началу страницы">
+              <span class="css-logo css-logo--lg" aria-hidden="true">
+                <span class="css-logo__watermark"></span>
+                <span class="css-logo__guilloche"></span>
+                <span class="css-logo__seal">
+                  <span class="css-logo__monogram"></span>
+                </span>
+              </span>
+              <span class="brand-link__text">
+                <span class="brand-link__title">Атлас бонистики</span>
+                <span class="brand-link__subtitle">Архив банкнот 1885–1979</span>
+              </span>
+            </a>
+            <p>
+              Учебный сайт-архив исторических банкнот мира с 3D-осмотром и подборкой проверенных музейных источников.
+            </p>
+          </div>
+
+          <div>
+            <div class="site-footer__heading">Разделы и задания</div>
+            <ul class="site-footer__list">
+              <li><a href="#catalog">Витрина 10 банкнот</a></li>
+              <li><a href="#inspector">3D-инспектор</a></li>
+              <li><a href="#essay">Очерк о защитной графике</a></li>
+              <li><a href="tasks/index.html">Все задания и курсовая</a></li>
+              <li><a href="tasks/coursework.html">Курсовая работа</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="site-footer__heading">Ключевые архивы</div>
+            <ul class="site-footer__list">
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/Category:National_Numismatic_Collection"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Smithsonian National Numismatic Collection
+                </a>
+              </li>
+              <li>
+                <a href="https://museum.goznak.ru/" target="_blank" rel="noopener noreferrer">
+                  Музей истории денег (Гознак)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.geldmuseum-digital.at/" target="_blank" rel="noopener noreferrer">
+                  Geldmuseum Digital (OeNB, Вена)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.imes.boj.or.jp/cm/english/" target="_blank" rel="noopener noreferrer">
+                  Currency Museum, Bank of Japan
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>
+            © Copyright Pellya · Designed by
+            <a href="https://github.com/rpellya" target="_blank" rel="noopener noreferrer">Pellya</a>
+          </span>
+          <span>Изображения: Public Domain / Wikimedia Commons</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/banknotes-data.js"></script>
+    <script src="scripts/main.js"></script>
   </body>
 </html>

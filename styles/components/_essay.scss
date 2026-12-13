@@ -1,0 +1,132 @@
+@use '../base/variables' as *;
+
+// Редакционный блок (550+ слов и 5 изображений в одном пространстве)
+// Наглядно показывает разные паттерны взаимодействия текста и графики:
+// обтекание слева/справа на широких экранах, парную сетку и полноширинную врезку.
+
+.essay-article {
+  max-width: 960px;
+  margin-inline: auto;
+
+  &__intro {
+    font-family: $font-serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    line-height: 1.42;
+    color: $color-ink;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__body {
+    font-size: 1.03rem;
+    line-height: 1.72;
+    color: $color-ink;
+
+    p {
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      margin: 2rem 0 0.85rem;
+      clear: both;
+    }
+
+    blockquote {
+      margin: 1.65rem 0;
+      padding: 0.9rem 1.25rem;
+      border-left: 3px solid $color-accent;
+      background-color: $color-paper-elevated;
+      font-family: $font-serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: $color-ink;
+    }
+  }
+}
+
+.essay-figure {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem;
+  background-color: $color-paper-elevated;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  box-shadow: $shadow-paper;
+
+  img {
+    width: 100%;
+    border-radius: $radius-sm;
+    border: 1px solid $border-hairline;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: $color-ink-muted;
+
+    strong {
+      display: block;
+      font-family: $font-mono;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: $color-accent;
+      margin-bottom: 0.2rem;
+    }
+  }
+
+  &--left {
+    @media (min-width: $bp-md) {
+      float: left;
+      width: min(46%, 390px);
+      margin: 0.3rem 1.75rem 1.15rem 0;
+    }
+  }
+
+  &--right {
+    @media (min-width: $bp-md) {
+      float: right;
+      width: min(44%, 370px);
+      margin: 0.3rem 0 1.15rem 1.75rem;
+    }
+  }
+
+  &--wide {
+    clear: both;
+    margin-block: 1.85rem;
+
+    @media (min-width: $bp-md) {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1rem;
+
+      figcaption {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.essay-pair {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-block: 1.75rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .essay-figure {
+    margin: 0;
+  }
+}
+
+.essay-clearfix {
+  clear: both;
+}
