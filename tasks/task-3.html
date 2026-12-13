@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Задание 3 — Атлас бонистики</title>
+    <title>Задание 3. Flexbox без JS — Атлас бонистики</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/flexbox-task.css" />
   </head>
   <body>
     <header class="site-header">
@@ -65,16 +66,46 @@
             <span aria-hidden="true">/</span>
             <span>Задание 3</span>
           </nav>
-          <h1>Задание 3</h1>
-          <p class="page-hero__lead">Тут будет задание 3.</p>
+          <h1>Задание 3. Flexbox без JS</h1>
+          <p class="page-hero__lead">Вариант 1 — интерактивный Flexbox-элемент размером 200×200 px на чистом CSS.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container task-sheet">
-          <article class="task-sheet__main">
-            <h2>Задание 3</h2>
-            <p>Тут будет задание 3.</p>
+          <article class="task-sheet__main content">
+            <h2>Условия задания</h2>
+            <ul>
+              <li>Задание Flexbox разместить на отдельной странице сайта (архив: <code>site_Пелля_1</code>).</li>
+              <li>Создать элемент <code>flexbox</code> размером <code>200×200 px</code> без использования JavaScript.</li>
+              <li><strong>Статичное состояние:</strong> отображается принц.</li>
+              <li><strong>При наведении мыши:</strong> появляется надпись «Ты кто?», лягушка появляется и плавно передвигается к принцу.</li>
+              <li><strong>При нажатии:</strong> лягушка исчезает, появляется надпись «Принцесса» и принцесса, увеличиваясь в размере; сам <code>flex</code>-блок поворачивается и возвращается.</li>
+            </ul>
+
+            <h3>Результат</h3>
+            <div class="pic-showcase">
+              <input type="checkbox" id="flex-scene-toggle" class="flex-scene-toggle" />
+              <label
+                for="flex-scene-toggle"
+                class="flex-scene"
+                title="Наведите мышь и нажмите (или удерживайте кнопку мыши)"
+              >
+                <span class="flex-scene__left">
+                  <img src="../assets/images/task3/prince.png" alt="Принц" class="flex-scene__prince" />
+                </span>
+                <span class="flex-scene__right">
+                  <span class="flex-scene__word flex-scene__word--question">Ты кто?</span>
+                  <span class="flex-scene__word flex-scene__word--princess">Принцесса</span>
+                  <img src="../assets/images/task3/frog.png" alt="Лягушка в короне" class="flex-scene__frog" />
+                  <img src="../assets/images/task3/princess.png" alt="Принцесса" class="flex-scene__princess" />
+                </span>
+              </label>
+              <p class="pic-showcase__caption">
+                Вариант 1 · 200 × 200 px · Наведите мышь и нажмите (повторный клик сбрасывает)
+              </p>
+            </div>
+
             <div class="task-card__actions">
               <a href="../index.html" class="btn btn--sm btn--primary">На главную (Задание 1)</a>
               <a href="index.html" class="btn btn--sm">Ко всем заданиям</a>
