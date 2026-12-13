@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Курсовая работа — Атлас бонистики</title>
+    <title>Курсовая работа: игра «Матрёшка» — Атлас бонистики</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   </head>
   <body>
     <header class="site-header">
@@ -65,18 +66,35 @@
             <span aria-hidden="true">/</span>
             <span>Курсовая работа</span>
           </nav>
-          <h1>Курсовая работа</h1>
-          <p class="page-hero__lead">Тут будет курсовая работа.</p>
+          <h1>Курсовая работа · Игра «Матрёшка»</h1>
+          <p class="page-hero__lead">
+            Клиентское игровое приложение на JavaScript (модуль <code>Game_Pellya_Matryoshka</code>), работающее
+            автономно на локальной машине и на хостинге.
+          </p>
         </div>
       </section>
 
       <section class="section">
         <div class="container task-sheet">
-          <article class="task-sheet__main">
-            <h2>Курсовая работа</h2>
-            <p>Тут будет курсовая работа.</p>
+          <article class="task-sheet__main content">
+            <h2>О проекте «Матрёшка»</h2>
+            <p>
+              Игровой модуль <code>Game_Pellya_Matryoshka</code> состоит из трёх отдельных страниц (заставка с
+              мини-авторизацией, игровая арена с 3 уровнями разной сложности и таблица рейтинга на базе JSON и
+              <code>localStorage</code>).
+            </p>
+            <ul>
+              <li><strong>Единая коллекция:</strong> 12 авторских SVG-матрёшек с комбинацией размера, цвета платка, узора и предмета.</li>
+              <li><strong>Уровень 1 (Наведение + Двойной клик):</strong> выбор матрёшки по текстовому описанию (50 сек, +15 / −5).</li>
+              <li><strong>Уровень 2 (Перетаскивание + Колесо мыши / клавиша R):</strong> 2 раунда — поворот фигур в прямое положение 0° и сборка тройки S → M → L (45 сек, +25 / −10).</li>
+              <li><strong>Уровень 3 (Клавиатура + Ускоренный полёт):</strong> управление шкатулкой-ловцом клавишами <code>WASD</code>/стрелки и захват на <code>Пробел</code> / <code>Enter</code> (40 сек, +40 / −15).</li>
+              <li><strong>Свободный режим («Полёт матрёшки»):</strong> аркада в русском стиле на Canvas со своим рейтингом рекордов.</li>
+              <li><strong>Дополнительно:</strong> 3 народные палитры с русскими орнаментами («Хохлома», «Гжель», «Жостово»), синтезатор звука на Web Audio API и режим проверки уровней на заставке.</li>
+            </ul>
             <div class="task-card__actions">
-              <a href="../index.html" class="btn btn--sm btn--primary">На главную (Задание 1)</a>
+              <a href="../Game_Pellya_Matryoshka/index.html" class="btn btn--sm btn--primary">Запустить игру «Матрёшка»</a>
+              <a href="../Game_Pellya_Matryoshka/flappy.html" class="btn btn--sm">Свободный режим</a>
+              <a href="../Game_Pellya_Matryoshka/rating.html" class="btn btn--sm">Таблица рейтинга</a>
               <a href="index.html" class="btn btn--sm">Ко всем заданиям</a>
             </div>
           </article>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru" data-palette="khokhloma">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Матрёшка — Игра | Game_Pellya_Matryoshka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="topbar__brand">
+          <span id="brand-logo" class="topbar__logo" aria-hidden="true"></span>
+          <span>
+            <span class="topbar__title">Игра «Матрёшка»</span>
+            <span id="level-subtitle" class="topbar__sub">Уровень 1 · Ярмарочная витрина</span>
+          </span>
+        </a>
+
+        <div class="topbar__controls">
+          <div class="palette-switch" role="group" aria-label="Народная палитра">
+            <button type="button" class="palette-btn" data-palette-choice="khokhloma">Хохлома</button>
+            <button type="button" class="palette-btn" data-palette-choice="gzhel">Гжель</button>
+            <button type="button" class="palette-btn" data-palette-choice="emerald">Жостово</button>
+          </div>
+          <button type="button" id="sound-toggle" class="btn btn--sm">Звук: Вкл</button>
+          <button type="button" id="finish-btn" class="btn btn--sm">Завершить</button>
+          <a href="../tasks/coursework.html" class="btn btn--site">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.5 3L5.5 8L10.5 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            На сайт
+          </a>
+        </div>
+      </header>
+
+      <div id="test-bar" class="test-dock" hidden>
+        <span class="test-dock__label">
+          <span class="test-dock__dot" aria-hidden="true"></span>
+          Проверка уровней
+        </span>
+        <div class="test-dock__pills">
+          <button type="button" class="test-pill" data-jump-level="1">1 · Витрина</button>
+          <button type="button" class="test-pill" data-jump-level="2">2 · Сборка</button>
+          <button type="button" class="test-pill" data-jump-level="3">3 · Карусель</button>
+        </div>
+      </div>
+
+      <section class="hud-bar" aria-label="Игровая статистика">
+        <div class="hud-stat">
+          <span class="hud-stat__label">Игрок</span>
+          <span id="hud-player" class="hud-stat__value">—</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat__label">Уровень</span>
+          <span id="hud-level" class="hud-stat__value">1 / 3</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat__label">Раунд</span>
+          <span class="hud-stat__value">
+            <span id="hud-round">1 / 4</span>
+            <span id="round-dots" class="round-dots" aria-hidden="true"></span>
+          </span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat__label">Баллы</span>
+          <span class="hud-stat__value">
+            <span id="hud-score">0</span>
+            <span id="score-delta" class="score-delta"></span>
+          </span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat__label">Таймер</span>
+          <span id="hud-timer" class="hud-stat__value">00:50</span>
+        </div>
+      </section>
+
+      <div class="timer-track" aria-hidden="true">
+        <div id="timer-fill" class="timer-track__fill"></div>
+      </div>
+
+      <section class="question-box" aria-live="polite">
+        <div>
+          <p id="question-text" class="question-box__text">Загрузка задания…</p>
+          <p id="question-hint" class="question-box__hint"></p>
+        </div>
+        <div class="question-box__meta">
+          <span id="speed-badge" class="badge badge--test" hidden>Скорость: 1.0×</span>
+          <span id="scoring-rule" class="badge">+15 / −5</span>
+        </div>
+      </section>
+
+      <section class="stage-card">
+        <div id="stage-toast" class="stage-toast" role="status"></div>
+        <div id="stage" class="stage"></div>
+        <div id="l2-controls" class="l2-subcontrols" hidden>
+          <span id="l2-selected-label" style="font-size: 0.85rem; color: var(--ink-muted)">
+            Наведите на матрёшку и прокрутите колесо мыши (или выберите и жмите <code>R</code>)
+          </span>
+          <div style="display: flex; gap: 0.45rem">
+            <button type="button" id="l2-rot-left" class="btn btn--sm">↺ −90°</button>
+            <button type="button" id="l2-rot-right" class="btn btn--sm">↻ +90°</button>
+          </div>
+        </div>
+        <div id="l3-touch-pad" class="l3-touch-pad" hidden>
+          <div class="l3-touch-pad__arrows">
+            <button type="button" class="btn btn--sm" data-touch-dir="ArrowLeft" aria-label="Влево">←</button>
+            <button type="button" class="btn btn--sm" data-touch-dir="ArrowUp" aria-label="Вверх">↑</button>
+            <button type="button" class="btn btn--sm" data-touch-dir="ArrowDown" aria-label="Вниз">↓</button>
+            <button type="button" class="btn btn--sm" data-touch-dir="ArrowRight" aria-label="Вправо">→</button>
+          </div>
+          <button type="button" id="l3-touch-catch" class="btn btn--sm btn--primary">Поймать!</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="level-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h2 id="modal-title">Уровень пройден!</h2>
+        <p id="modal-body"></p>
+        <div id="modal-actions" class="modal-card__actions"></div>
+      </div>
+    </div>
+
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/matryoshka.js"></script>
+    <script defer src="js/questions.js"></script>
+    <script defer src="js/game.js"></script>
+  </body>
+</html>

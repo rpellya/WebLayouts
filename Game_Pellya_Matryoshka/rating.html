@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru" data-palette="khokhloma">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Матрёшка — Итоги и рейтинг | Game_Pellya_Matryoshka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="topbar__brand">
+          <span id="brand-logo" class="topbar__logo" aria-hidden="true"></span>
+          <span>
+            <span class="topbar__title">Игра «Матрёшка»</span>
+            <span class="topbar__sub">Рейтинг игроков</span>
+          </span>
+        </a>
+
+        <div class="topbar__controls">
+          <div class="palette-switch" role="group" aria-label="Народная палитра">
+            <button type="button" class="palette-btn" data-palette-choice="khokhloma">Хохлома</button>
+            <button type="button" class="palette-btn" data-palette-choice="gzhel">Гжель</button>
+            <button type="button" class="palette-btn" data-palette-choice="emerald">Жостово</button>
+          </div>
+          <a href="flappy.html" class="btn btn--sm">Полёт матрёшки</a>
+          <a href="index.html" class="btn btn--sm">На заставку</a>
+          <a href="../tasks/coursework.html" class="btn btn--site">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.5 3L5.5 8L10.5 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            На сайт
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section id="summary-banner" class="summary-banner" hidden></section>
+
+        <section class="card">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 0.75rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <h1>Рейтинг игроков</h1>
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.9rem">
+                Результаты сохраняются локально в <code>localStorage</code> (формат JSON).
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem">
+              <button type="button" id="play-again-btn" class="btn btn--primary">Начать игру заново</button>
+              <a href="index.html" class="btn">Сменить имя игрока</a>
+              <button type="button" id="clear-ratings-btn" class="btn btn--sm">Очистить рейтинг</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rating-table">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Игрок</th>
+                  <th>Баллы</th>
+                  <th>Уровни</th>
+                  <th>Итог</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody id="rating-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top: 1.35rem">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 0.75rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <h2>Рейтинг свободного режима («Полёт матрёшки»)</h2>
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.9rem">
+                Отдельная таблица рекордов русской аркады.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem">
+              <a href="flappy.html" class="btn btn--primary btn--sm">Играть в «Полёт»</a>
+              <button type="button" id="clear-flappy-btn" class="btn btn--sm">Очистить</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rating-table">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Игрок</th>
+                  <th>Счёт</th>
+                  <th>Ворота</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody id="flappy-rating-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/matryoshka.js"></script>
+    <script defer src="js/rating.js"></script>
+  </body>
+</html>

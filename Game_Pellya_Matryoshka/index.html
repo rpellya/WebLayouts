@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru" data-palette="khokhloma">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Матрёшка — Заставка и вход | Game_Pellya_Matryoshka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="topbar__brand">
+          <span id="brand-logo" class="topbar__logo" aria-hidden="true"></span>
+          <span>
+            <span class="topbar__title">Игра «Матрёшка»</span>
+            <span class="topbar__sub">Game_Pellya_Matryoshka</span>
+          </span>
+        </a>
+
+        <div class="topbar__controls">
+          <div class="palette-switch" role="group" aria-label="Народная палитра">
+            <button type="button" class="palette-btn" data-palette-choice="khokhloma">Хохлома</button>
+            <button type="button" class="palette-btn" data-palette-choice="gzhel">Гжель</button>
+            <button type="button" class="palette-btn" data-palette-choice="emerald">Жостово</button>
+          </div>
+          <button type="button" id="sound-toggle" class="btn btn--sm">Звук: Вкл</button>
+          <a href="flappy.html" class="btn btn--sm">Полёт матрёшки</a>
+          <a href="rating.html" class="btn btn--sm">Рейтинг</a>
+          <a href="../tasks/coursework.html" class="btn btn--site">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.5 3L5.5 8L10.5 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            На сайт
+          </a>
+        </div>
+      </header>
+
+      <main class="hero-grid">
+        <section class="card">
+          <h1>Русская ярмарка матрёшек</h1>
+          <p>
+            Пройдите три испытания на внимательность, точность и скорость: узнавайте узоры, собирайте матрёшек по росту
+            и ловите их в праздничной карусели.
+          </p>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <div>
+              <label for="player-name" class="field-label">Имя игрока (мини-авторизация)</label>
+              <input
+                type="text"
+                id="player-name"
+                class="text-input"
+                maxlength="24"
+                placeholder="Например: Елена или Иван"
+                autocomplete="nickname"
+              />
+              <p id="auth-error" class="form-error" role="alert"></p>
+            </div>
+
+            <label class="test-switch">
+              <span class="test-switch__info">
+                <strong>Режим проверки уровней</strong>
+                Открывает быстрый переход между 1, 2 и 3 уровнями без обязательного последовательного прохождения.
+              </span>
+              <span class="switch-pill">
+                <input type="checkbox" id="test-mode-checkbox" />
+                <span class="switch-pill__track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.7rem">
+              <button type="submit" class="btn btn--primary">Начать игру (3 уровня)</button>
+              <a href="rating.html" class="btn">Таблица рейтинга</a>
+            </div>
+          </form>
+
+          <div class="flappy-callout">
+            <div>
+              <h3>Свободный режим · Полёт матрёшки</h3>
+              <p>Аркадный режим в русском стиле (как Flappy Bird) с отдельным рейтингом рекордов.</p>
+            </div>
+            <button type="button" id="go-flappy-btn" class="btn btn--sm">Полететь!</button>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div id="showcase-dolls" class="showcase-row" aria-hidden="true"></div>
+          <h2>Правила 3 уровней</h2>
+          <ul class="rules-list">
+            <li>
+              <strong>Уровень 1 · Ярмарочная витрина (50 сек, +15 / −5)</strong>
+              Наведите курсор на матрёшку, чтобы приподнять крышку и увидеть бирку, затем выберите ответ
+              <em>двойным кликом</em>. Одиночный клик не засчитывается.
+            </li>
+            <li>
+              <strong>Уровень 2 · Собери по росту (45 сек, +25 / −10)</strong>
+              Выровняйте перевёрнутые матрёшки <em>колесом мыши</em> (или клавишей <code>R</code>) до 0° и перетащите
+              нужную тройку от малой к большой в слоты <code>S → M → L</code>.
+            </li>
+            <li>
+              <strong>Уровень 3 · Быстрая карусель (40 сек, +40 / −15)</strong>
+              Скорость полёта растёт с каждым раундом! Ведите шкатулку-ловца клавишами <code>← ↑ ↓ →</code> (или
+              <code>WASD</code>) и жмите <code>Пробел</code> / <code>Enter</code>, когда цель внутри круга.
+            </li>
+          </ul>
+        </aside>
+      </main>
+    </div>
+
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/matryoshka.js"></script>
+    <script defer src="js/start.js"></script>
+  </body>
+</html>
