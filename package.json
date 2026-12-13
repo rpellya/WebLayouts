@@ -1,0 +1,25 @@
+{
+  "name": "weblayouts",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "sass:build": "sass styles/main.scss styles/main.css --style=expanded --no-source-map",
+    "sass:watch": "sass --watch styles/main.scss:styles/main.css --style=expanded",
+    "build": "sass styles/main.scss styles/main.css --style=compressed --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rpellya/WebLayouts.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rpellya/WebLayouts/issues"
+  },
+  "homepage": "https://github.com/rpellya/WebLayouts#readme",
+  "description": "",
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}

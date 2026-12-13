@@ -1,1 +1,9 @@
-// Основные стили проекта
+@use 'base/variables';
+@use 'base/reset';
+@use 'components/logo';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/controls';
+@use 'components/inspector';
+@use 'components/essay';
+@use 'pages/tasks';
